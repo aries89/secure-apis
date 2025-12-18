@@ -1,7 +1,5 @@
 package com.manjiri.secure.project.api.services.impl;
 
-import java.util.List;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -87,17 +85,21 @@ public class TaskServiceImpl implements TaskService {
 	}
 
 	@Override
-	public List<TaskResponseDto> getTasksByProjectId(Long projectId) {
-		Project project = checkIfProjectExists(projectId);
-		List<Task> tasks = taskRepo.findByProject(project);
-		return tasks.stream().map(t -> taskMapper.toDto(t)).toList();
+	public Page<TaskResponseDto> getTasksByProjectId(Long projectId,Pageable pageable) {
+		if(!projectRepo.existsById(projectId)) {
+			throw new ProjectNotFoundException(projectId);
+		}
+		Page<Task> tasks = taskRepo.findByProjectId(projectId,pageable);
+		return tasks.map(t -> taskMapper.toDto(t));
 	}
 
 	@Override
-	public List<TaskResponseDto> getTasksByAssignedToId(Long userId) {
-		User user = checkIfUserExists(userId);
-		List<Task> tasks = taskRepo.findByAssignedTo(user);
-		return tasks.stream().map(t -> taskMapper.toDto(t)).toList();
+	public Page<TaskResponseDto> getTasksByAssignedToId(Long userId,Pageable pageable) {
+		if(!userRepo.existsById(userId)) {
+			throw new UserNotFoundException(userId);
+		}
+		Page<Task> tasks = taskRepo.findByAssignedToId(userId,pageable);
+		return tasks.map(t -> taskMapper.toDto(t));
 	}
 	
 	private Project checkIfProjectExists(Long projectId) {

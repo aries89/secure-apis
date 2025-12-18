@@ -1,19 +1,17 @@
 package com.manjiri.secure.project.api.repos;
 
-import java.util.List;
-
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
-import com.manjiri.secure.project.api.entities.Project;
 import com.manjiri.secure.project.api.entities.Task;
-import com.manjiri.secure.project.api.entities.User;
 
 @Repository
 public interface TaskRepository extends JpaRepository<Task, Long>{
 	
-	List<Task> findByProject(Project project);
+	Page<Task> findByProjectId(Long projectId,Pageable pageable);
 	
-	List<Task> findByAssignedTo(User user);
+	Page<Task> findByAssignedToId(Long id,Pageable pageable);
 
 }

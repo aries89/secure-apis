@@ -1,7 +1,5 @@
 package com.manjiri.secure.project.api.services.impl;
 
-import java.util.List;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -86,10 +84,12 @@ public class ProjectServiceImpl implements ProjectService {
 	}
 
 	@Override
-	public List<ProjectResponseDto> getProjectsByOwnerId(Long ownerId) {
-		User user = userRepo.findById(ownerId).orElseThrow(() -> new UserNotFoundException(ownerId));
-		List<Project> projects = projectRepo.findByOwner(user);
-		return projects.stream().map(p -> projectMapper.toDto(p)).toList();
+	public Page<ProjectResponseDto> getProjectsByOwnerId(Long ownerId,Pageable pageable) {
+		if(!userRepo.existsById(ownerId)) {
+			throw new UserNotFoundException(ownerId);
+		}
+		Page<Project> projects = projectRepo.findByOwnerId(ownerId,pageable);
+		return projects.map(p -> projectMapper.toDto(p));
 	}
 
 }
