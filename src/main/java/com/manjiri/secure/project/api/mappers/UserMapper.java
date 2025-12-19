@@ -10,7 +10,7 @@ import com.manjiri.secure.project.api.dtos.UserResponseDto;
 import com.manjiri.secure.project.api.dtos.UserUpdateDto;
 import com.manjiri.secure.project.api.entities.User;
 
-@Mapper(componentModel = "spring",nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
+@Mapper(componentModel = "spring",nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE,uses = {ProjectMapper.class,RoleMapper.class,TaskMapper.class})
 public interface UserMapper {
 	
 	@Mapping(target = "id", ignore = true)

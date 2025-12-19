@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,13 +31,14 @@ public class ProjectController {
 		this.projectService = projectService;
 	}
 	
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping
     public ResponseEntity<ProjectResponseDto> createProject(@RequestBody @Valid ProjectRequestDto projectRequestDto){
 		ProjectResponseDto createdProject = projectService.createProject(projectRequestDto);
 		return ResponseEntity.status(HttpStatus.CREATED).body(createdProject);
 	}
 
-    
+	@PreAuthorize("hasRole('ADMIN')")    
     @PutMapping("/{id}")
     public ResponseEntity<ProjectResponseDto> updateProject(
             @PathVariable Long id,
@@ -59,7 +61,7 @@ public class ProjectController {
     	return ResponseEntity.status(HttpStatus.OK).body(projects);
     }
 
-    
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteProject(@PathVariable Long id){
     	projectService.deleteProject(id);

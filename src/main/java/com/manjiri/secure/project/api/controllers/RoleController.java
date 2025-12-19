@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -29,6 +30,7 @@ public class RoleController {
 		this.roleService = roleService;
 	}
 
+	@PreAuthorize("hasRole('ADMIN')")
 	@PostMapping
 	public ResponseEntity<RoleResponseDto> createRole(@RequestBody @Valid RoleRequestDto roleRequestDto) {
 		RoleResponseDto createdRole = roleService.createRole(roleRequestDto);
@@ -36,6 +38,7 @@ public class RoleController {
 	}
 
 	
+	@PreAuthorize("hasRole('ADMIN')")
 	@PutMapping("/{id}")
 	public ResponseEntity<RoleResponseDto> updateRole(@PathVariable Long id, @RequestBody @Valid RoleRequestDto roleUpdateDto) {
 		RoleResponseDto updatedRole = roleService.updateRole(id, roleUpdateDto);
@@ -56,7 +59,7 @@ public class RoleController {
 		return ResponseEntity.status(HttpStatus.OK).body(roles);
 	}
 
-	
+	@PreAuthorize("hasRole('ADMIN')")	
 	@DeleteMapping("/{id}")
 	ResponseEntity<Void> deleteRole(@PathVariable Long id){
 		roleService.deleteRole(id);
